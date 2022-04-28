@@ -1,1 +1,1 @@
-The Wiki is currently a work in progress. Check back later for an updated, more complete version of it. Thank you for your patience! 😄 
+The wiki is currently a work in progress, and some pages may be missing or incomplete. Thank you for your understanding! 😄 
