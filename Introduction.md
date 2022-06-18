@@ -6,7 +6,7 @@ Although XInputium aims to bring XInput interoperation to .NET, it offers featur
 
 XInputium also provides more than three different ways of consuming the API. If you want a *plug-and-play* library, that simplifies most of your input related code, by abstracting most of the input logic, you will find classes and types that do just that. On the other hand, if you don't need all this extra functionality and just want to perform basic communication with an XInput device and benefit from this more lightweight approach, XInputium also offers more low-level access to the device.
 
-# Some of the nice features
+# Key features
 
 ## XInputium implements `INotifyPropertyChanged` interface
 By implementing `System.ComponentModel.INotifyPropertyChanged` interface in many types, XInputium enables you to easily bind your UI code — like XAML — directly to a property. Classes like `Joystick`, `Trigger`, `DigitalButton`, `XGamepad` and `XInputDevice` all implement this interface. XInputium together with [NoesisGUI](https://github.com/Noesis/Managed) is a great mix.
@@ -32,7 +32,7 @@ There are many built-in modifier functions available, and it's easy to create yo
 ## Joystick movement smoothing
 `Joystick` smoothing is a feature that can smooth fast peak movements, for precise control. Implementing functionality like this, from scratch and in a performant way, in your code, would be tedious. `Joystick` objects have opt-in built-in configurable smoothing functionality available, removing this workload from you.
 
-## Feature-rich or lightweight
+## Feature-rich vs. lightweight
 More than one way of consuming the API is available, allowing you to choose between feature-rich objects that abstract most of the work, and objects that provide more low-level access to the device.
 
 Objects like `Joystick`, `Trigger` and `XGamepad` offer many features — like property change notifications and event dispatching — but there may be scenarios where you don't require this functionality. There are available more lightweight objects that offer just the basic functionality, which you can use to obtain maximum performance. An example of some lightweight alternatives are the `SlimJoystick`, `SlimTrigger` and `XInputDeviceState` objects, which just represent the raw state of the input device.
@@ -43,7 +43,9 @@ Many input operations depend on the measurement of time. As an example, a dynami
 Input operations also rely heavily on the concept of a loop. XInputium has its own input loop, where every input operation occurs on each iteration. That's how XInputium can be so straightforward to use, because the only thing you need to do is to update (or notify) the API that the loop can proceed with its next iteration. You would usually do this on each game/application frame, and it only requires calling a single method — i.e. `XGamepad.Update()`, `XInputDevice.Update()`, or `XInputDeviceManager.Update()`, depending on how you prefer to consume the API. Once you update the input loop, the input state is updated with data from the underlying device and all related events are triggered accordingly.
 
 ## Logical devices vs. real devices
-To make it easier to handle situations where users connect and disconnect devices, and due to the fact that a hardware device is volatile — i.e. it is not guaranteed to be present at all moments during the game/application lifetime — XInputium uses the concept of logical and real devices. In this context, a logical device is the representation of an unspecific XInput gamepad in your application, and the real device is the object that represents a specific real XInput gamepad. On XInputium, an `XInputDevice` object represents a real device, and an `XGamepad` object represents a logical device and encapsulates an `XInputDevice` object. This means you can set up an `XGamepad` object (for example, subscribe to its events, configure joystick dead-zones, etc.), and switch between different `XInputDevice` objects within it, so you don't need to reconfigure your `XGamepad` object whenever you wish to use a different real device that might be connected at a different XInput user index (user slot).
+To make it easier to handle situations where users connect and disconnect devices, and due to the fact that a hardware device is volatile — i.e. it is not guaranteed to be present at all moments during the game/application lifetime — XInputium uses the concept of logical and real devices. In this context, a logical device is the representation of an unspecific XInput gamepad in your application, and the real device is the object that represents a specific real XInput gamepad.
+
+On XInputium, an `XInputDevice` object represents a real device, while an `XGamepad` object represents a logical device and encapsulates an `XInputDevice` object. This means you can set up an `XGamepad` object (for example, subscribe to its events, configure joystick dead-zones, etc.), and switch between different `XInputDevice` objects within it, so you don't need to reconfigure your `XGamepad` object whenever you wish to use a different real device that might be connected at a different XInput user index (user slot) in the system.
 
 ## Common math operations
-XInputium provides functions and members that can assist you with common input related math operations. These can be useful when working with the slim versions of `Joystick` and `Trigger` objects, for example.
+XInputium provides functions and members that can assist you with common input related math operations. These can be useful when working with the slim versions of `Joystick` and `Trigger` objects, for instance.
