@@ -11,6 +11,8 @@ XInputium also provides more than three different ways of consuming the API. If 
 ## XInputium implements `INotifyPropertyChanged` interface
 By implementing `System.ComponentModel.INotifyPropertyChanged` interface in many types, XInputium enables you to easily bind your UI code — like XAML — directly to a property. Classes like `Joystick`, `Trigger`, `DigitalButton`, `XGamepad` and `XInputDevice` all implement this interface. XInputium together with [NoesisGUI](https://github.com/Noesis/Managed) is a great mix.
 
+XInputium Preview — the main demo application that showcases XInputium — is made mostly in XAML and makes heavy use of bindings that bind directly to XInputium input objects.
+
 ## Event dispatching
 `PropertyChanged` event and most other events are triggered only when you update the device state, even if you make changes to properties before you call an update method. This is because XInputium uses an event dispatcher, that stacks events and dispatches them at specific moments, mostly when you update the device state. This behavior guarantees that all properties have their new values when you access them. For instance, if you change PropertyA and then change PropertyB, when you handle the PropertyA's `PropertyChanged` event, PropertyB will already have its new value. The same happens with most other events.
 
