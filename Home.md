@@ -3,3 +3,4 @@ Welcome to the XInputium wiki! Here, you can learn about XInputium and start usi
 Explore the following topics to learn more about XInputium:
 * [Introduction](https://github.com/AderitoSilva/XInputium/wiki/Introduction)
   - [What is XInputium](https://github.com/AderitoSilva/XInputium/wiki/Introduction#what-is-xinputium)
+  - [How XInputium compares to other existing .NET XInput libraries](https://github.com/AderitoSilva/XInputium/wiki/Introduction#how-xinputium-compares-to-other-existing-net-xinput-libraries)
