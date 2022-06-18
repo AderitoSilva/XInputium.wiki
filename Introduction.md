@@ -37,5 +37,10 @@ More than one way of consuming the API is available, allowing you to choose betw
 
 Objects like `Joystick`, `Trigger` and `XGamepad` offer many features — like property change notifications and event dispatching — but there may be scenarios where you don't require this functionality. There are available more lightweight objects that offer just the basic functionality, which you can use to obtain maximum performance. An example of some lightweight alternatives are the `SlimJoystick`, `SlimTrigger` and `XInputDeviceState` objects, which just represent the raw state of the input device.
 
+## Built-in time measurement and input loop
+Many input operations depend on the measurement of time. As an example, a dynamic event that fires after a button is held needs to measure the elapsed time since the button was pressed; `Joystick` smoothing also depends on time measurement to determine movement speed. XInputium has built-in time measurement functionality that measures time based on the hardware system timer, but also allows you to provide your own time measurement functionality, so you can have dynamic control over time.
+
+Input operations also rely heavily on the concept of a loop. XInputium has its own input loop, where every input operation occurs on each iteration. That's how XInputium can be so straightforward to use, because the only thing you need to do is to update (or notify) the API that the loop can proceed with its next iteration. You would usually do this on each game/application frame, and it only requires calling a single method — i.e. `XGamepad.Update()`, `XInputDevice.Update()`, or `XInputDeviceManager.Update()`, depending on how you prefer to consume the API. Once you update the input loop, the input state is updated with data from the underlying device and all related events are triggered accordingly.
+
 ## Common math operations
 XInputium provides functions and members that can assist you with common input related math operations. These can be useful when working with the slim versions of `Joystick` and `Trigger` objects, for example.
