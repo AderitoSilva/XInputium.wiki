@@ -1,7 +1,7 @@
 XInputium was made with the goal of providing powerful features, but without requiring you to write too much code to get things done. Its API offers several ways for you to consume it, but in this page we will cover the most simple way, which is event based.
 
 Before talking about XInputium architecture, let's just see a simple example of how you could integrate XInputium with your application, so you could make button **Start** show a message box in a hypothetical application:
-```
+```c#
 // This would be the hypothetical application window class.
 public class ApplicationWindow : Window
 {
