@@ -53,6 +53,8 @@ To make it easier to handle situations where users connect and disconnect device
 
 On XInputium, an `XInputDevice` object represents a real device, while an `XGamepad` object represents a logical device and encapsulates an `XInputDevice` object. This means you can set up an `XGamepad` object (for example, subscribe to its events, configure joystick dead-zones, etc.), and switch between different `XInputDevice` objects within it (using `XGamepad.Device` property), so you don't need to reconfigure your `XGamepad` object whenever you wish to use a different real device that might be connected at a different XInput user index (user slot) in the system.
 
+One of the advantages of using a logical device (using an `XGamepad` object), is that you can enable/disable input and/or output (vibration). This means you can make a logical device to appear as if it was not receiving any input from the user, while still being able to access the real device. This approach could be useful in situations where you need to temporarily disable input from the user without having to implement this logic in your code, (for example, while a non-skippable video is playing in a game, or when a game/application window loses focus).
+
 ## Common math operations
 XInputium provides functions and members that can assist you with common input related math operations. These can be useful when working with the slim versions of `Joystick` and `Trigger` objects, for instance.
 
