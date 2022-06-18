@@ -28,3 +28,14 @@ Modifier functions are mathematical functions you can apply to normal numbers, s
 There are many built-in modifier functions available, and it's easy to create your own. You can combine several modifier functions as a single function for a single axis, and you can set modifier functions for any axis. For example, you can set a quantization function to the angle axis of a joystick, that divides the angle in 8 steps, and a boolean function to the radius axis, making the joystick behave as an 8-directional pad. Another example, is when you want to provide a non-circular dead-zone, where you set different dead-zone values to the joystick's X and Y axes; Joysticks already have circular dead-zone properties, but modifier functions enable you to create specific dead-zone configurations based on your criteria.
 
 `Joystick` and `Trigger` objects allow you to set a `ModifierFunction` to each of its axes, but you can also use modifier functions anywhere else. They can be very useful when used with the slim versions of the `Joystick` and `Trigger` classes, where you can provide just the functionality you need, so you benefit from the very lightweight nature of these objects.
+
+## Joystick movement smoothing
+`Joystick` smoothing is a feature that can smooth fast peak movements, for precise control. Implementing functionality like this, from scratch and in a performant way, in your code, would be tedious. `Joystick` objects have opt-in built-in configurable smoothing functionality available, removing this workload from you.
+
+## Feature-rich or lightweight
+More than one way of consuming the API is available, allowing you to choose between feature-rich objects that abstract most of the work, and objects that provide more low-level access to the device.
+
+Objects like `Joystick`, `Trigger` and `XGamepad` offer many features — like property change notifications and event dispatching — but there may be scenarios where you don't require this functionality. There are available more lightweight objects that offer just the basic functionality, which you can use to obtain maximum performance. An example of some lightweight alternatives are the `SlimJoystick`, `SlimTrigger` and `XInputDeviceState` objects, which just represent the raw state of the input device.
+
+## Common math operations
+XInputium provides functions and members that can assist you with common input related math operations. These can be useful when working with the slim versions of `Joystick` and `Trigger` objects, for example.
