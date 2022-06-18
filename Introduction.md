@@ -32,12 +32,12 @@ There are many built-in modifier functions available, and it's easy to create yo
 `Joystick` and `Trigger` objects allow you to set a `ModifierFunction` to each of its axes, but you can also use modifier functions anywhere else. They can be very useful when used with the slim versions of the `Joystick` and `Trigger` classes, where you can provide just the functionality you need, so you benefit from the very lightweight nature of these objects.
 
 ## Joystick movement smoothing
-`Joystick` smoothing is a feature that can smooth fast peak movements, for precise control. Implementing functionality like this, from scratch and in a performant way, in your code, would be tedious. `Joystick` objects have opt-in built-in configurable smoothing functionality available, removing this workload from you.
+`Joystick` smoothing is a feature that can smooth fast peaking movements, for precise control. Implementing functionality like this, from scratch and in a performant way, in your code, could be tedious. `Joystick` objects have opt-in built-in configurable smoothing functionality available, removing this workload from you.
 
 ## Feature-rich vs. lightweight
-More than one way of consuming the API is available, allowing you to choose between feature-rich objects that abstract most of the work, and objects that provide more low-level access to the device.
+More than one way of consuming the API is available, allowing you to choose between feature-rich objects that abstract most of the work, and more lightweight objects that provide raw, basic access to the device.
 
-Objects like `Joystick`, `Trigger` and `XGamepad` offer many features — like property change notifications and event dispatching — but there may be scenarios where you don't require this functionality. There are available more lightweight objects that offer just the basic functionality, which you can use to obtain maximum performance. An example of some lightweight alternatives are the `SlimJoystick`, `SlimTrigger` and `XInputDeviceState` objects, which just represent the raw state of the input device.
+Objects like `Joystick`, `Trigger` and `XGamepad` offer many features — like property change notifications and event dispatching — and make use of an input loop, but there may be scenarios where you don't require this functionality. There are more lightweight objects available, that offer just the basic functionality, which you can use to obtain maximum performance. An example of some lightweight alternatives are the `SlimJoystick`, `SlimTrigger` and `XInputDeviceState` objects, which just represent the raw state of the input device.
 
 ## Built-in time measurement and input loop
 Many input operations depend on the measurement of time. As an example, a dynamic event that fires after a button is held needs to measure the elapsed time since the button was pressed; `Joystick` smoothing also depends on time measurement to determine movement speed. XInputium has built-in time measurement functionality that measures time based on the hardware system timer, but also allows you to provide your own time measurement functionality, so you can have dynamic control over time.
