@@ -83,4 +83,17 @@ Although `XInputDevice` instances implement the concept of an input loop and pro
 ### High-level (recommended)
 Most of XInputium features for XInput devices are provided through its high-level objects. The `XGamepad` class encapsulates an `XInputDevice` instance and extends the functionality it provides. `XGamepad` is the class you would use to get the most XInput related features XInputium provides.
 
-While an `XInputDevice` instance represents an XInput device connected at a specific XInput user index, thus representing a unique device, an `XGamepad` instance represents a logic XInput device. What this means is that you can instantiate a new `XGamepad` class and use that single instance through the whole lifetime of your game or application. You can set the `XInputDevice` instance an `XGamepad` instance abstracts at any moment, by setting its `XGamepad.Device` property.
+While an `XInputDevice` instance represents an XInput device connected at a specific XInput user index, thus representing a unique device, an `XGamepad` instance represents a logical XInput device. What this means is that you can instantiate a new `XGamepad` class and use that single instance throughout the whole lifetime of your game or application. You can set the `XInputDevice` instance an `XGamepad` instance abstracts at any moment, by setting its `XGamepad.Device` property.
+
+##### Example
+```c#
+// Create an XGamepad that encapsulates the XInputDevice.
+XInputDevice device = new(XInputUserIndex.One);
+XGamepad gamepad1 = new(device);
+Debug.WriteLine($"Using device of user {gamepad1.Device!.UserIndex}.");
+
+// Alternatively, you can do the same by using another constructor.
+// This creates an underlying XInputDevice instance implicitly.
+XGamepad gamepad2 = new(XInputUserIndex.One);
+Debug.WriteLine($"Using device of user {gamepad2.Device!.UserIndex}.");
+```
