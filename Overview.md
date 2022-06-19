@@ -7,7 +7,7 @@ The more low-level way of consuming the API starts with the static members of `X
 #### Get a device state
 `XInputDevice.GetState(userIndex)` static method accepts a constant user index as parameter and returns an `XInputDeviceState` structure that represents the current state of the XInput device currently connected at the specified user index, if any is connected in the system. The returned structure can be compared for equality with another instance of 'XInputDeviceState' to determine if the state has changed.
 
-##### Example
+**Example**
 ```c#
 // Call this on every game/application frame.
 XInputDeviceState state = XInputDevice.GetState(XInputUserIndex.One);
