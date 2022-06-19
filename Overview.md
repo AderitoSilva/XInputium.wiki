@@ -24,6 +24,20 @@ else
 #### Set a device state
 Similarly, `XInputDevice.SetState()` static method can be used to set the state of a connected XInput device, if any. Currently, the only state you can set to the device is the speed of its motors, to adjust the gamepad's vibration.
 
+##### Example
+```c#
+// Call this whenever you need to change the vibration of the device.
+// The device will keep vibrating until you set the motors speed to 0 or your application exits.
+if (XInputDevice.SetState(XInputUserIndex.One, 0f, 0.5f))
+{
+    Debug.WriteLine("The device is connected and its vibration was successfully set.");
+}
+else
+{
+    Debug.WriteLine("The device is not connected.");
+}
+```
+
 ### Moderate-level
 An `XInputDevice` class instance represents a specific XInput device that may or may not be connected into the system, and abstracts the low-level approach described above. You create an instance of `XInputDevice` class, passing it a specific constant XInput user index, and use its instance members to get and set the state of the device. `XInputDevice` implements `System.ComponentModel.INotifyPropertyChanged` interface, and notifies you when one of its properties' value is changed, and provides events that notify you about changes to the device.
 
