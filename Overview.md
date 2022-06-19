@@ -1,0 +1,20 @@
+## Architecture
+XInputium provides several ways for you to consume its API. It provides its functionality in layers of abstraction, where the more low-level layers offer fewer features, thus being more lightweight, and the more high-level layers providing the most complete set of features. This provides consumers these multiple options for consuming the API, depending on their needs and requirements.
+
+### Low-level
+The more low-level way of consuming the API starts with the static members of `XInputDevice` class, which provide you only basic raw data about the current state of an XInput compatible device.
+
+#### Get a device state
+`XInputDevice.GetState(userIndex)` static method accepts a constant user index as parameter and returns an `XInputDeviceState` structure that represents the current state of the XInput device currently connected at the specified user index, if any is connected in the system. The returned structure can be compared for equality with another instance of 'XInputDeviceState' to determine if the state has changed.
+
+#### Set a device state
+Similarly, `XInputDevice.SetState()` static method can be used to set the state of a connected XInput device, if any. Currently, the only state you can set to the device is the speed of its motors, to adjust the gamepad's vibration.
+
+### Moderate-level
+An `XInputDevice` class instance represents a specific XInput device that may or may not be connected into the system, and abstracts the low-level approach described above. You create an instance of `XInputDevice` class, passing it a specific constant XInput user index, and use its instance members to get and set the state of the device. `XInputDevice` implements `System.ComponentModel.INotifyPropertyChanged` interface, and notifies you when one of its properties' value is changed, and provides events that notify you about changes to the device.
+
+`XInputDevice` can provide its events and notification functionality by implementing its own input loop. This input loop works by providing you the `Update()` method, which you would call on every game or application frame. When you call `XInputDevice.Update()` method, the `XInputDevice` instance gets the current state of the associated XInput device — which you can then get using `XInputDevice.CurrentState` property — and moves the old device state (the state on the previous update) to the `XInputDevice.PreviousState` property. These states are the same `XInputDeviceState` structures you would get when calling `XInputDevice.GetState()` static method. During your call to `XInputDevice.Update()` method, `XInputDevice` compares the new state with the old state, and updates its properties, and triggers its events accordingly. For instance, its `Connected` and `Disconnected` events will trigger, if the new state indicates the device was just connected or disconnected.
+
+`XInputDevice` enables you to set the state of the device by providing you members like `LeftMotorSpeed` and `RightMotorSpeed` properties and `SetMotorsSpeed()` method.
+
+Although `XInputDevice` instances implement the concept of an input loop and provide you with a more convenient way of managing input states, their input loop doesn't consider time elapsed between states. Time measurement is implemented by the more abstract objects, described next.
