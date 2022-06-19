@@ -96,4 +96,9 @@ Debug.WriteLine($"Using device of user {gamepad1.Device!.UserIndex}.");
 // This creates an underlying XInputDevice instance implicitly.
 XGamepad gamepad2 = new(XInputUserIndex.One);
 Debug.WriteLine($"Using device of user {gamepad2.Device!.UserIndex}.");
+
+// Another way of doing this is to set the 'Device' property directly.
+XGamepad gamepad3 = new();
+gamepad3.Device = new XInputDevice(XInputUserIndex.One);
+Debug.WriteLine($"Using device of user {gamepad3.Device.UserIndex}.");
 ```
