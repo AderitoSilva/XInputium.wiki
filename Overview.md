@@ -44,8 +44,38 @@ An `XInputDevice` class instance represents a specific XInput device that may or
 #### Get a device state
 `XInputDevice` can provide its events and notification functionality by implementing its own input loop. This input loop works by providing you the `Update()` method, which you would call on every game or application frame. When you call `XInputDevice.Update()` method, the `XInputDevice` instance gets the current state of the associated XInput device — which you can then get using `XInputDevice.CurrentState` property — and moves the old device state (the state on the previous update) to the `XInputDevice.PreviousState` property. These states are the same `XInputDeviceState` structures you would get when calling `XInputDevice.GetState()` static method. During your call to `XInputDevice.Update()` method, `XInputDevice` compares the new state with the old state, and updates its properties, and triggers its events accordingly. For instance, its `Connected` and `Disconnected` events will trigger, if the new state indicates the device was just connected or disconnected.
 
+##### Example
+```c#
+XInputDevice device = new(XInputUserIndex.One);
+
+// Call this on every game/application frame.
+if (device.Update())
+{
+    Debug.WriteLine($"Is button Start pressed?: {device.CurrentState.IsButtonPressed(XButtons.Start)}");
+    Debug.WriteLine($"Was button Start pressed?: {device.PreviousState.IsButtonPressed(XButtons.Start)}");
+}
+else
+{
+    Debug.WriteLine("The device state hasn't changed since the last update.");
+}
+```
+
 #### Set a device state
 `XInputDevice` enables you to set the state of the device by providing you members like `LeftMotorSpeed` and `RightMotorSpeed` properties and `SetMotorsSpeed()` method.
+
+##### Example
+```c#
+XInputDevice device = new(XInputUserIndex.One);
+
+// Call this when you need to set the device vibration.
+// This performs one single XInput API call.
+device.SetMotorsSpeed(0.5f, 0.8f);
+
+// Alternatively, you can use properties to do the same.
+// This performs two XInput API calls, one for each motor.
+device.LeftMotorSpeed = 0.5f;
+device.RightMotorSpeed = 0.5f;
+```
 
 #### Time measurement
 Although `XInputDevice` instances implement the concept of an input loop and provide you with a more convenient way of managing input states, their input loop doesn't consider time elapsed between states. Time measurement is implemented by the more abstract objects, described next.
