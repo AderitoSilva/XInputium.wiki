@@ -1,4 +1,4 @@
-## Architecture
+## The fundamentals
 XInputium provides several ways for you to consume its API. It provides its functionality in layers of abstraction, where the more low-level layers offer fewer features, thus being more lightweight, and the more high-level layers providing the most complete set of features. This provides consumers these multiple options for consuming the API, depending on their needs and requirements.
 
 ### Low-level
