@@ -102,3 +102,33 @@ XGamepad gamepad3 = new();
 gamepad3.Device = new XInputDevice(XInputUserIndex.One);
 Debug.WriteLine($"Using device of user {gamepad3.Device.UserIndex}.");
 ```
+#### Get device state
+Getting the state of an XInput device using an `XGamepad` instance is similar to how it is in an `XInputDevice` instance. You call `XGamepad.Update()` method on every game or application frame. Alternatively, you can also update its underlying `XInputDevice` directly, by calling `XGamepad.Device.Update()` method. However, `XGamepad` provides you high level properties that abstract the input state and doesn't provide the concept of current and previous state, in contrast to `XInputDevice`. Instead, it uses events to notify you about specific state changes — for instance, when a button is pressed or released, or when a joystick is moved.
+
+##### Example
+```c#
+XGamepad gamepad = new();  // This uses the first connected device, if any.
+gamepad.LeftJoystick.PositionChanged += (s, e)
+    => Debug.WriteLine($"Left joystick moved. Position: {gamepad.LeftJoystick.X}, {gamepad.LeftJoystick.Y}");
+
+// Call this on every game/application frame.
+gamepad.Update();
+```
+
+#### Set device state
+To set the device state (the motors' speed) with `XGamepad`, you use `LeftMotorSpeed` and `RightMotorSpeed` properties. However, unlike `XInputDevice`, the motor speed will only be effectively changed during the next call to `XGamepad.Update()` method. This way, only one single XInput API call is performed. If you need to set the motors' speed immediately, you can still use the underlying `XInputDevice`.
+
+##### Example
+```c#
+XGamepad gamepad = new();  // This uses the first connected device, if any.
+gamepad.LeftMotorSpeed = 0.5f;
+
+// Call this on every game/application frame.
+// The vibration will only be applied after you call Update() method.
+gamepad.Update();
+```
+
+#### Time measurement
+`XGamepad` measures elapsed time between calls to its `Update()` method. It needs to be aware of elapsed time to implement some of its features. It uses the concept of an input loop, as implemented by the underlying `XInputDevice`, and extends it with time measurement functionality. However, it abstracts most of the input loop from consumers and offers its state in the form of events.
+
+#### Dynamic events
