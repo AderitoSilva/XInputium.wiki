@@ -229,7 +229,7 @@ void DeviceConnected(object? sender, XInputDeviceEventArgs e)
 
 You are not required to use `XInputDeviceManager` to determine what XInput devices are currently connected, it is just a helper class that aims to make it easier for you in some scenarios. A common and more lightweight alternative would be to use one of the static methods of `XInputDevice` class, like `XInputDevice.GetFirstConnectedDevice()` method. The following example, shows how you could continuously look for a new connected XInput device when your `XGamepad` instance has no connected device:
 
-**Exaple 3**
+**Example 3**
 ```c#
 XGamepad gamepad = new();
 
