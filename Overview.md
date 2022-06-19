@@ -128,7 +128,36 @@ gamepad.LeftMotorSpeed = 0.5f;
 gamepad.Update();
 ```
 
-#### Time measurement
+#### Time measurement and input loop
 `XGamepad` measures elapsed time between calls to its `Update()` method. It needs to be aware of elapsed time to implement some of its features. It uses the concept of an input loop, as implemented by the underlying `XInputDevice`, and extends it with time measurement functionality. However, it abstracts most of the input loop from consumers and offers its state in the form of events.
 
+Because `XGamepad` doesn't adhere to the concept of *get/set state*, its `Update()` method works more as a way to advance the input loop by one more iteration. All input related events of `XGamepad` are fired only during a call to its `Update()` method.
+
+#### Event dispatching
+Many XInputium objects that derive from `EventDispatcherObject` use event dispatching to stack events and trigger them all at once when requested. `EventDispatcherObject` implements `System.ComponentModel.INotifyPropertyChanged` interface, to notify consumers about property changes. `XGamepad` inherits indirectly from `EventDispatcherObject` and stacks events until the `Update()` method is called. This means you can change several of its properties with the guarantee that all properties will have their new value when each `PropertyChanged` event is fired, assuming you call `Update()` method after all properties were set.
+
 #### Dynamic events
+`XGamepad` notifies you about specific input state changes through regular .NET events. To consume them, you just need to subscribe to these events. However, it also implements the concept of dynamic events. In this context, dynamic events are events that are triggered only when specific conditions you provide are met. This enables you to get notified, for example, when a specific button is held by a specific amount of time, which is something that would not be viable with regular .NET events.
+
+You can subscribe to dynamic events of `XGamepad` by calling their respective registration methods, which by convention are called `Register<EventName>Event()`. These methods return an object that can be used later to unregister the event, if necessary.
+
+##### Example
+```c#
+XGamepad gamepad = new();
+
+// Subscribe a dynamic event that fires when button A is held for 250ms.
+var buttonAHoldEvent = gamepad.RegisterButtonHoldEvent(
+    XButtons.A, TimeSpan.FromMilliseconds(250), ButtonHeld);
+
+// Call this on every game/application frame.
+gamepad.Update();
+
+// Optionally, unregister the event, later on, when you don't need it anymore.
+gamepad.UnregisterInputEvent(buttonAHoldEvent);
+
+// This method will handle the event, just like it would with a regular .NET event.
+void ButtonHeld(object? sender, DigitalButtonInputEventArgs<XInputButton> e)
+{
+    Debug.WriteLine($"Button {e.Button} was held.");
+}
+```
