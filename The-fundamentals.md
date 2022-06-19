@@ -3,9 +3,9 @@ XInputium provides several ways for you to consume its API. It provides its func
 XInputium's higher abstraction level layers abstract the lower level ones, so, in this page, we will start by covering the lower-level layers first, and then we will cover the higher-level, more feature rich, layers. Most users would use the more feature rich ways of consuming the API, but you're encouraged to read this page in its full, in order to better understand what's under the hood.
 
 The three main ways of consuming the API are using:
-* **`XInputDevice` static members** — Provides only the most basic raw data about XInput devices and leaves most of the work for you.
-* **`XInputDevice` instances** — Implements a basic input loop, provides simple state management features and some events.
-* **`XGamepad` instances** — Provides the complete XInput feature set of XInputium. This is what most users would use.
+* [`XInputDevice` static members](https://github.com/AderitoSilva/XInputium/wiki/The-fundamentals#xinputdevice-static-members) — Provides only the most basic raw data about XInput devices and leaves most of the work for you.
+* [`XInputDevice` instances](https://github.com/AderitoSilva/XInputium/wiki/The-fundamentals#xinputdevice-instances) — Implements a basic input loop, provides simple state management features and some events.
+* [`XGamepad` instances](https://github.com/AderitoSilva/XInputium/wiki/The-fundamentals#xgamepad-instances) — Provides the complete XInput feature set of XInputium. This is what most users would use.
 
 In the following sections, we will cover all these in more detail.
 
