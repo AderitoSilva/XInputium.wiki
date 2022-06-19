@@ -1,5 +1,14 @@
 ## The fundamentals
-XInputium provides several ways for you to consume its API. It provides its functionality in layers of abstraction, where the more low-level layers offer fewer features, thus being more lightweight, and the more high-level layers providing the most complete set of features. This provides consumers these multiple options for consuming the API, depending on their needs and requirements.
+XInputium provides several ways for you to consume its API. It provides its functionality in layers of abstraction, where the more low-level layers offer fewer features, thus being more lightweight, and the higher-level layers offer the most complete set of features. This provides consumers multiple options for consuming the API, depending on their needs and requirements.
+
+XInputium's higher abstraction level layers abstract the lower level ones, so, in this page, we will start by covering the lower-level layers first, and then we will cover the higher-level, more feature rich, layers. Most users would use the more feature rich ways of consuming the API, but you're encouraged to read this page in its full, in order to better understand what's under the hood.
+
+The three main ways of consuming the API are using:
+* **`XInputDevice` static members** — Provides only the most basic raw data about XInput devices and leaves most of the work for you.
+* **`XInputDevice`** instances — Implements a basic input loop, provides simple state management features and some events.
+* **`XGamepad`** instances — Provides the complete XInput feature set of XInputium. This is what most users would use.
+
+In the following sections, we will cover all these in more detail.
 
 ### XInputDevice static members (low-level abstraction, raw device access)
 The more low-level way of consuming the API starts with the static members of `XInputDevice` class, which provide you only basic raw data about the current state of an XInput compatible device. This approach is intended for scenarios when you don't need the extra features provided by higher-level approaches.
