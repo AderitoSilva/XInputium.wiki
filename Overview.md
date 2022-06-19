@@ -24,7 +24,7 @@ else
 #### Set a device state
 Similarly, `XInputDevice.SetState()` static method can be used to set the state of a connected XInput device, if any. Currently, the only state you can set to the device is the speed of its motors, to adjust the gamepad's vibration.
 
-##### Example
+**Example**
 ```c#
 // Call this whenever you need to change the vibration of the device.
 // The device will keep vibrating until you set the motors speed to 0 or your application exits.
@@ -44,7 +44,7 @@ An `XInputDevice` class instance represents a specific XInput device that may or
 #### Get a device state
 `XInputDevice` can provide its events and notification functionality by implementing its own input loop. This input loop works by providing you the `Update()` method, which you would call on every game or application frame. When you call `XInputDevice.Update()` method, the `XInputDevice` instance gets the current state of the associated XInput device — which you can then get using `XInputDevice.CurrentState` property — and moves the old device state (the state on the previous update) to the `XInputDevice.PreviousState` property. These states are the same `XInputDeviceState` structures you would get when calling `XInputDevice.GetState()` static method. During your call to `XInputDevice.Update()` method, `XInputDevice` compares the new state with the old state, and updates its properties, and triggers its events accordingly. For instance, its `Connected` and `Disconnected` events will trigger, if the new state indicates the device was just connected or disconnected.
 
-##### Example
+**Example**
 ```c#
 XInputDevice device = new(XInputUserIndex.One);
 
@@ -63,7 +63,7 @@ else
 #### Set a device state
 `XInputDevice` enables you to set the state of the device by providing you members like `LeftMotorSpeed` and `RightMotorSpeed` properties and `SetMotorsSpeed()` method.
 
-##### Example
+**Example**
 ```c#
 XInputDevice device = new(XInputUserIndex.One);
 
@@ -85,7 +85,7 @@ Most of XInputium features for XInput devices are provided through its high-leve
 
 While an `XInputDevice` instance represents an XInput device connected at a specific XInput user index, thus representing a unique device, an `XGamepad` instance represents a logical XInput device. What this means is that you can instantiate a new `XGamepad` class and use that single instance throughout the whole lifetime of your game or application. You can set the `XInputDevice` instance an `XGamepad` instance abstracts at any moment, by setting its `XGamepad.Device` property.
 
-##### Example
+**Example**
 ```c#
 // Create an XGamepad that encapsulates the XInputDevice.
 XInputDevice device = new(XInputUserIndex.One);
@@ -105,7 +105,7 @@ Debug.WriteLine($"Using device of user {gamepad3.Device.UserIndex}.");
 #### Get device state
 Getting the state of an XInput device using an `XGamepad` instance is similar to how it is in an `XInputDevice` instance. You call `XGamepad.Update()` method on every game or application frame. Alternatively, you can also update its underlying `XInputDevice` directly, by calling `XGamepad.Device.Update()` method. However, `XGamepad` provides you high level properties that abstract the input state and doesn't provide the concept of current and previous state, in contrast to `XInputDevice`. Instead, it uses events to notify you about specific state changes — for instance, when a button is pressed or released, or when a joystick is moved.
 
-##### Example
+**Example**
 ```c#
 XGamepad gamepad = new();  // This uses the first connected device, if any.
 gamepad.LeftJoystick.PositionChanged += (s, e)
@@ -118,7 +118,7 @@ gamepad.Update();
 #### Set device state
 To set the device state (the motors' speed) with `XGamepad`, you use `LeftMotorSpeed` and `RightMotorSpeed` properties. However, unlike `XInputDevice`, the motor speed will only be effectively changed during the next call to `XGamepad.Update()` method. This way, only one single XInput API call is performed. If you need to set the motors' speed immediately, you can still use the underlying `XInputDevice`.
 
-##### Example
+**Example**
 ```c#
 XGamepad gamepad = new();  // This uses the first connected device, if any.
 gamepad.LeftMotorSpeed = 0.5f;
@@ -141,7 +141,7 @@ Many XInputium objects that derive from `EventDispatcherObject` use event dispat
 
 You can subscribe to dynamic events of `XGamepad` by calling their respective registration methods, which by convention are called `Register<EventName>Event()`. These methods return an object that can be used later to unregister the event, if necessary.
 
-##### Example
+**Example**
 ```c#
 XGamepad gamepad = new();
 
@@ -167,7 +167,7 @@ void ButtonHeld(object? sender, DigitalButtonInputEventArgs<XInputButton> e)
 
 To provide its functionality, `XInputDeviceManager` instances rely on an input loop. You call `XInputDeviceManager.Update()` method to update the state of all devices. Any of `XInputDeviceManager`'s events will be triggered during a call to this method. When you call its `Update()` method, all of its `XInputDevice` instances are updated, so you won't need to update them manually. For instance, if you call `XInputDeviceManager.Update()` method on every game or application frame, you won't need to call `XGamepad.Update()` method, if the `XGamepad` instance is encapsulating an `XInputDevice` instance obtained from the `XInputDeviceManager`.
 
-##### Example 1
+**Example 1**
 ```c#
 XGamepad gamepad = new();  // Our application-wide gamepad instance.
 
@@ -197,7 +197,7 @@ void DeviceDisconnected(object? sender, XInputDeviceEventArgs e)
 
 The example above, uses an `XGamepad` instance to obtain input data, and uses an `XInputDeviceManager` instance to determine what devices are connected. This specific approach gets the state of all four devices on every game/application frame, but you could also only update the `XInputDeviceManager` when the `XGamepad` has no connected devices. The following example demonstrates that:
 
-##### Example 2
+**Example 2**
 ```c#
 XGamepad gamepad = new();  // Our application-wide gamepad instance.
 XInputDeviceManager deviceManager = new();  // Our application-wide device manager instance.
