@@ -1,16 +1,15 @@
-# The fundamentals
 XInputium provides several ways for you to consume its API. It provides its functionality in layers of abstraction, where the more low-level layers offer fewer features, thus being more lightweight, and the higher-level layers offer the most complete set of features. This provides consumers multiple options for consuming the API, depending on their needs and requirements.
 
 XInputium's higher abstraction level layers abstract the lower level ones, so, in this page, we will start by covering the lower-level layers first, and then we will cover the higher-level, more feature rich, layers. Most users would use the more feature rich ways of consuming the API, but you're encouraged to read this page in its full, in order to better understand what's under the hood.
 
 The three main ways of consuming the API are using:
 * **`XInputDevice` static members** — Provides only the most basic raw data about XInput devices and leaves most of the work for you.
-* **`XInputDevice`** instances — Implements a basic input loop, provides simple state management features and some events.
-* **`XGamepad`** instances — Provides the complete XInput feature set of XInputium. This is what most users would use.
+* **`XInputDevice` instances** — Implements a basic input loop, provides simple state management features and some events.
+* **`XGamepad` instances** — Provides the complete XInput feature set of XInputium. This is what most users would use.
 
 In the following sections, we will cover all these in more detail.
 
-## XInputDevice static members (low-level abstraction, raw device access)
+## XInputDevice static members
 The more low-level way of consuming the API starts with the static members of `XInputDevice` class, which provide you only basic raw data about the current state of an XInput compatible device. This approach is intended for scenarios when you don't need the extra features provided by higher-level approaches.
 
 ### Get a device state
@@ -47,7 +46,7 @@ else
 }
 ```
 
-## XInputDevice instances (medium-level abstraction, just a few helper features)
+## XInputDevice instances
 An `XInputDevice` class instance represents a specific XInput device that may or may not be connected into the system, and abstracts the low-level approach described above. You create an instance of `XInputDevice` class, passing it a specific constant XInput user index, and use its instance members to get and set the state of the device. `XInputDevice` implements `System.ComponentModel.INotifyPropertyChanged` interface, and notifies you when one of its properties' value is changed, and provides events that notify you about changes to the device.
 
 ### Get a device state
@@ -89,7 +88,7 @@ device.RightMotorSpeed = 0.5f;
 ### Time measurement
 Although `XInputDevice` instances implement the concept of an input loop and provide you with a more convenient way of managing input states, their input loop doesn't consider time elapsed between states. Time measurement is implemented by the more abstract objects, described next.
 
-## XGamepad (high-level abstraction, feature-rich)
+## XGamepad instances
 Most of XInputium features for XInput devices are provided through its high-level objects. The `XGamepad` class encapsulates an `XInputDevice` instance and extends the functionality it provides. `XGamepad` is the class you would use to get the most XInput related features XInputium provides.
 
 While an `XInputDevice` instance represents an XInput device connected at a specific XInput user index, thus representing a unique device, an `XGamepad` instance represents a logical XInput device. What this means is that you can instantiate a new `XGamepad` class and use that single instance throughout the whole lifetime of your game or application. You can set the `XInputDevice` instance an `XGamepad` instance abstracts at any moment, by setting its `XGamepad.Device` property.
@@ -171,10 +170,10 @@ void ButtonHeld(object? sender, DigitalButtonInputEventArgs<XInputButton> e)
 }
 ```
 
-## XInputDeviceManager (manages all XInput devices)
-`XInputDeviceManager` class represents a set of `XInputDevice` objects and provides easier access to all XInput devices in the system (connected or not). You would use an instance of `XInputDeviceManager` to determine what XInput devices are connected and to update their state all at once. XInput API supports up to four connected devices on a single system, and you can access each one using `XInputDeviceManager.UserOne`, `XInputDeviceManager.UserTwo`, `XInputDeviceManager.UserThree` and `XInputDeviceManager.UserFour` properties. You cal also get a collection that contains only the currently connected devices using `XInputDeviceManager.ConnectedDevices` property. `XInputDeviceManager` class also provides you with events that notify you when a device is connected or disconnected.
+## XInputDeviceManager
+`XInputDeviceManager` class represents a set of `XInputDevice` objects and provides easier access to all XInput devices in the system (connected or not). You would use an instance of `XInputDeviceManager` to determine what XInput devices are connected and to update their state all at once. XInput API supports up to four connected devices on a single system, and you can access each one using `XInputDeviceManager.UserOne`, `XInputDeviceManager.UserTwo`, `XInputDeviceManager.UserThree` and `XInputDeviceManager.UserFour` properties. You can also get a collection that contains only the currently connected devices using `XInputDeviceManager.ConnectedDevices` property. `XInputDeviceManager` class also provides you with events that notify you when a device is connected or disconnected.
 
-To provide its functionality, `XInputDeviceManager` instances rely on an input loop. You call `XInputDeviceManager.Update()` method to update the state of all devices, and to advance the input loop by one iteration. Any of `XInputDeviceManager`'s events will be triggered during a call to this method. When you call its `Update()` method, all of its `XInputDevice` instances are updated, so you won't need to update them manually. For instance, if you call `XInputDeviceManager.Update()` method on every game or application frame, you won't need to call `XGamepad.Update()` method, if the `XGamepad` instance is encapsulating an `XInputDevice` instance obtained from the `XInputDeviceManager`.
+To provide its functionality, `XInputDeviceManager` instances rely on an input loop. You call `XInputDeviceManager.Update()` method to update the state of all devices, and to advance the input loop by one iteration. Any of `XInputDeviceManager`'s events will be triggered during a call to this method. When you call its `Update()` method, all of its `XInputDevice` instances are updated, so you won't need to update them manually. For instance, if you call `XInputDeviceManager.Update()` method on every game or application frame, you won't need to call `XGamepad.Update()` method, if that `XGamepad` instance is encapsulating an `XInputDevice` instance obtained from the `XInputDeviceManager`.
 
 **Example 1**
 ```c#
