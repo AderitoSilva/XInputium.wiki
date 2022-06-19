@@ -7,9 +7,6 @@ The more low-level way of consuming the API starts with the static members of `X
 #### Get a device state
 `XInputDevice.GetState(userIndex)` static method accepts a constant user index as parameter and returns an `XInputDeviceState` structure that represents the current state of the XInput device currently connected at the specified user index, if any is connected in the system. The returned structure can be compared for equality with another instance of 'XInputDeviceState' to determine if the state has changed.
 
-#### Set a device state
-Similarly, `XInputDevice.SetState()` static method can be used to set the state of a connected XInput device, if any. Currently, the only state you can set to the device is the speed of its motors, to adjust the gamepad's vibration.
-
 ##### Example
 ```c#
 // Call this on every game/application frame.
@@ -24,6 +21,8 @@ else
     Debug.WriteLine("The device is not connected.");
 }
 ```
+#### Set a device state
+Similarly, `XInputDevice.SetState()` static method can be used to set the state of a connected XInput device, if any. Currently, the only state you can set to the device is the speed of its motors, to adjust the gamepad's vibration.
 
 ### Moderate-level
 An `XInputDevice` class instance represents a specific XInput device that may or may not be connected into the system, and abstracts the low-level approach described above. You create an instance of `XInputDevice` class, passing it a specific constant XInput user index, and use its instance members to get and set the state of the device. `XInputDevice` implements `System.ComponentModel.INotifyPropertyChanged` interface, and notifies you when one of its properties' value is changed, and provides events that notify you about changes to the device.
