@@ -147,7 +147,7 @@ Many XInputium objects that derive from `EventDispatcherObject` use event dispat
 ### Dynamic events
 `XGamepad` notifies you about specific input state changes through regular .NET events. To consume them, you just need to subscribe to these events. However, it also implements the concept of dynamic events. In this context, dynamic events are events that are triggered only when specific conditions you provide are met. This enables you to get notified, for example, when a specific button is held by a specific amount of time, which is something that would not be viable with regular .NET events.
 
-You can subscribe to dynamic events of `XGamepad` by calling their respective registration methods, which by convention are called `Register<EventName>Event()`. These methods return an object that can be used later to unregister the event, if necessary.
+You can subscribe to dynamic events of `XGamepad` by calling their respective registration methods, which by convention are named `Register<EventName>Event()`. These methods return an object that can be used later to unregister the event, if necessary.
 
 **Example**
 ```c#
