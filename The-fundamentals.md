@@ -116,8 +116,8 @@ Getting the state of an XInput device using an `XGamepad` instance is similar to
 **Example**
 ```c#
 XGamepad gamepad = new();  // This uses the first connected device, if any.
-gamepad.LeftJoystick.PositionChanged += (s, e)
-    => Debug.WriteLine($"Left joystick moved. Position: {gamepad.LeftJoystick.X}, {gamepad.LeftJoystick.Y}");
+gamepad.LeftJoystickMove += (s, e)
+    => Debug.WriteLine($"Left joystick moved to: {gamepad.LeftJoystick.Delta.Direction}");
 
 // Call this on every game/application frame.
 gamepad.Update();
