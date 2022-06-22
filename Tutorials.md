@@ -25,9 +25,10 @@ TODO
 TODO
 
 ## How to make a game character jump higher depending on how long a button is held
-```c#
-XGamepad gamepad = new();
+A common ability game characters have in many games is the ability to jump. It is pretty common to make these jumps dynamic, by allowing the user to tap a button to make a short jump, or holding the button for longer to make a higher jump. In the following example, we will see how one could implement this functionality on a game. There are several ways for doing this, but we will use the versatility of `ActivationInputEvent` to achieve it.
 
+```c#
+XGamepad gamepad = new();  // Our application-wide gamepad instance.
 XButtons jumpButton = XButtons.A;  // The jump button.
 double maxJumpHoldTime = 750;  // Button hold time for the highest jump, in milliseconds.
 
@@ -58,6 +59,7 @@ void Jump(float force)
     Debug.WriteLine($"Jump! (force: {force:P0})");
 }
 ```
+On our example above, if the user holds **A** button for less than 750 milliseconds, a fraction of the max jump force is used to jump. Once that time has passed, if the user is still holding the button, the character jumps anyway, with the maximum jump force. The jump force depends on how long the user holds the button, and that time affects the jump force non-linearly.
 
 ## How to make an action start repeating while a button is held
 TODO
