@@ -4,7 +4,7 @@ This page contains tutorials about how to implement common functionality related
 There are several ways to determine if a gamepad is currently connected to the system. When you're already using an `XGamepad` instance in your application, you can use its `IsConnected` property to determine if the underlying device is connected.
 ```c#
 XGamepad gamepad = new();
-gamepad..Update();  // You would usually be calling this on every frame.
+gamepad.Update();  // You would usually be calling this on every frame.
 Debug.WriteLine($"Is gamepad connected: {gamepad.IsConnected}");
 ```
 
