@@ -8,4 +8,53 @@ Install-Package XInputium
 See [XInputium page at NuGet.org](https://www.nuget.org/packages/XInputium/) for more information.
 
 ## Hello, universe!
-TODO
+Before going deeper into details about how to consume XInputium API, let's just have a first glance on how a simple application would use XInputium. The following example, creates an `XGamepad` class instance, which we would keep during our application's lifetime, subscribes to one of its events, and requests an update to the input loop at every application render frame:
+
+```c#
+// First, lets create an `XGamepad` instance. This has all the features we need to use access a gamepad.
+XGamepad gamepad = new();  // This uses the first gamepad it finds connected on the system.
+
+// Subscribe to the `ButtonPressed` event, which will fire whenever a button is pressed.
+gamepad.ButtonPressed += (s, e) => Debug.WriteLine($"Hello, universe!. You pressed button '{e.Button}'.");
+
+// Call this on every app/game frame. Any input events will fire now.
+gamepad.Update();
+```
+
+In the previous basic example, you would typically call `gamepad.Update()` method whenever your game or application is rendering a new frame. You call this method to progress the internal `XGamepad`'s input loop by one more iteration. Once you call this method, the internal input loop will update its state with fresh data from the device and will trigger any events accordingly.
+
+The full functional hypothetical application code that makes use of the code above would look like the following:
+
+```c#
+using XInputium;  // This is for the event arguments.
+using XInputium.XInput;  // This is for the `XGamepad` and `XInputButton` classes.
+
+// This is a hypothetical application window class.
+public class MyApplicationWindow : Window
+{
+
+    private XGamepad gamepad;
+
+    // This is the application window constructor.
+    public MyApplicationWindow()
+    {
+        gamepad = new();
+        gamepad.ButtonPressed += Gamepad_ButtonPressed;
+    }
+
+    // This is the event handler that handles the `ButtonPressed` event.
+    private void Gamepad_ButtonPressed(object? sender, DigitalButtonEventArgs<XInputButton> e)
+    {
+        Debug.WriteLine($"Hello, universe!. You pressed button '{e.Button}'.");
+    }
+
+    // This is the hypothetical application method that would be called on every graphics engine render.
+    protected override void OnRender()
+    {
+        gamepad.Update();
+    }
+
+}
+```
+
+The previous example assumes a hypothetical application framework that provides the `Window` class as the base class, for creating your own window, and an `OnRender` protected method on that window, that is called when the graphical engine is rendering a new frame. Each application or game framework has its own set of types and members, and its own way of achieving the results in the example above.
