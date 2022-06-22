@@ -90,7 +90,29 @@ TODO
 TODO
 
 ## How to perform an action when any button is pressed
-TODO
+Games with *press any button* screens are very common. To determine if any digital button is pressed, you simply need to subscribe to `XGamepad.ButtonPressed` event. The following example, shows how you could subscribe to that event.
+```c#
+XGamepad _gamepad = new();
+_gamepad.ButtonPressed += (s, e) => Debug.WriteLine("Some button was pressed.");
+```
+
+Note that the left and right triggers are not buttons and will not fire the `ButtonPressed` event. To also handle the triggers as digital buttons, you can add the following code:
+```c#
+_gamepad.LeftTrigger.ToDigitalButton(0.5f).Pressed +=
+    (s, e) => Debug.WriteLine("Some button was pressed.");
+_gamepad.LeftTrigger.ToDigitalButton(0.5f).Pressed +=
+    (s, e) => Debug.WriteLine("Some button was pressed.");
+```
+
+Alternatively, you could also use `ActivationInputEvent` to achieve the same result as the previous two examples:
+```c#
+XGamepad _gamepad = new();
+_gamepad.RegisterActivationInputEvent(
+    () => _gamepad.Buttons.IsAnyButtonPressed
+    || _gamepad.LeftTrigger.Value >= 0.5f || _gamepad.RightTrigger.Value >= 0.5f,
+    ActivationInputEventTriggerMode.OnActivation,
+    (s, e) => Debug.WriteLine("Some button was pressed."));
+```
 
 ## How to perform an action when a joystick or trigger moves
 TODO
