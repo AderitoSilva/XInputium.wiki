@@ -100,7 +100,7 @@ Note that the left and right triggers are not buttons and will not fire the `But
 ```c#
 _gamepad.LeftTrigger.ToDigitalButton(0.5f).Pressed +=
     (s, e) => Debug.WriteLine("Some button was pressed.");
-_gamepad.LeftTrigger.ToDigitalButton(0.5f).Pressed +=
+_gamepad.RightTrigger.ToDigitalButton(0.5f).Pressed +=
     (s, e) => Debug.WriteLine("Some button was pressed.");
 ```
 
