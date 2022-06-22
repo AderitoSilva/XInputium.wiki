@@ -1,7 +1,7 @@
 This page contains tutorials about how to implement common functionality related to gamepads on your application, using XInputium. Because different game or application frameworks use different means for performing the same tasks, the tutorials in this page will assume a generic fictional application framework, instead of using specific existing frameworks, unless specified otherwise.
 
 ## How to determine if a device is connected
-There are several ways to determine is a gamepad is currently connected to the system. When you're already using an `XGamepad` instance in your application, you can use its `IsConnected` property to determine if the underlying device is connected.
+There are several ways to determine if a gamepad is currently connected to the system. When you're already using an `XGamepad` instance in your application, you can use its `IsConnected` property to determine if the underlying device is connected.
 ```c#
 XGamepad gamepad = new();
 gamepad..Update();  // You would usually be calling this on every frame.
