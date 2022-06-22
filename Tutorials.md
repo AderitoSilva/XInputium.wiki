@@ -1,9 +1,15 @@
 This page contains tutorials about how to implement common functionality related to gamepads on your application, using XInputium. Because different game or application frameworks use different means for performing the same tasks, the tutorials in this page will assume a generic fictional application framework, instead of using specific existing frameworks, unless specified otherwise.
 
+## How to determine if a device is connected
+TODO
+
 ## How to switch to another connected device, when the current device gets disconnected
 TODO
 
-## How to switch to any device that has any user input
+## How to switch to a device when it gets any user input activity
+TODO
+
+## How to get the current input state of a device
 TODO
 
 ## How to perform an action when a button is pressed
@@ -36,7 +42,13 @@ TODO
 ## How to perform an action that depends on how fast a joystick or trigger moves
 TODO
 
+## How to make a game character walk or run according to a joystick's position
+TODO
+
 ## How to make a joystick or a trigger more sensitive
+TODO
+
+## How to make a joystick smoother
 TODO
 
 ## How to set up a dead-zone for a joystick or a trigger
@@ -55,4 +67,7 @@ TODO
 TODO
 
 ## How to disable input when my game/application loses focus
+TODO
+
+## How to perform an action when or while a specific condition is met
 TODO
