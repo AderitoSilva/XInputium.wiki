@@ -24,7 +24,7 @@ TODO
 ## How to make an action start repeating while a button is held
 TODO
 
-## How to perform an action when two buttons are pressed simultaneously.
+## How to perform an action when two buttons are pressed simultaneously
 TODO
 
 ## How to perform an action when any button is pressed
