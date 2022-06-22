@@ -66,4 +66,4 @@ The "Hello, universe!" section above, gave you an idea on how to get your first 
 
 * **[Introduction](https://github.com/AderitoSilva/XInputium/wiki/Introduction)** — Learn more about what XInputium is and understand the features it provides.
 * **[The fundamentals](https://github.com/AderitoSilva/XInputium/wiki/The-fundamentals)** — Get to know the principles of XInputium API and learn how to use it.
-* *[Tutorials](https://github.com/AderitoSilva/XInputium/wiki/Tutorials)* — Learn how to code specific tasks related to XInput, by following tutorials that show you how to perform these tasks with XInputium.
+* **[Tutorials](https://github.com/AderitoSilva/XInputium/wiki/Tutorials)** — Learn how to code specific tasks related to XInput, by following tutorials that show you how to perform these tasks using XInputium.
