@@ -7,3 +7,4 @@ Explore the following topics to learn more about XInputium:
   - [How XInputium compares to other existing .NET XInput libraries](https://github.com/AderitoSilva/XInputium/wiki/Introduction#how-xinputium-compares-to-other-existing-net-xinput-libraries)
   - [Key features](https://github.com/AderitoSilva/XInputium/wiki/Introduction#key-features)
 * [The fundamentals](https://github.com/AderitoSilva/XInputium/wiki/The-fundamentals)
+* [Tutorials](https://github.com/AderitoSilva/XInputium/wiki/Tutorials)
