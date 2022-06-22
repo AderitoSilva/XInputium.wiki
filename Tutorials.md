@@ -25,7 +25,7 @@ TODO
 TODO
 
 ## How to make a game character jump higher depending on how long a button is held
-A common ability game characters have in many games is the ability to jump. It is pretty common to make these jumps dynamic, by allowing the user to tap a button to make a short jump, or holding the button for longer to make a higher jump. In the following example, we will see how one could implement this functionality on a game. There are several ways for doing this, but we will use the versatility of `ActivationInputEvent` to achieve it.
+A common ability game characters have in many games is the ability to jump. It is pretty common to make these jumps dynamic, by allowing the user to tap a button to make a short jump, or holding the button for longer to make a higher jump. In the following example, we will see how one could implement this functionality in a game. There are several ways for doing this, but we will use the versatility of `ActivationInputEvent` to achieve it.
 
 ```c#
 XGamepad gamepad = new();  // Our application-wide gamepad instance.
