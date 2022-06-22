@@ -62,7 +62,7 @@ public class MyApplicationWindow : Window
 The previous example assumes a hypothetical application framework that provides the `Window` class, as the base class for creating your own window, and an `OnRender` protected method on that window, that is called when the graphical engine is rendering a new frame. Each application or game framework has its own set of types and members, and its own way of achieving the results in the example above.
 
 ## Going deeper
-The "Hello, universe!" section above, gave you an idea on how to get your first application using XInputium, without entering into details about what the that code means and how the API is structured. The following are pages that describe XInputium in more detail, which you're strongly encouraged to read if you wish to understand XInputium API:
+The "Hello, universe!" section above, gave you an idea on how to get your first application using XInputium, without entering into details about what that code means and how the API is structured. The following are pages that describe XInputium in more detail, which you're strongly encouraged to read if you wish to understand XInputium API:
 
 * **[Introduction](https://github.com/AderitoSilva/XInputium/wiki/Introduction)** — Learn more about what XInputium is and understand the features it provides.
 * **[The fundamentals](https://github.com/AderitoSilva/XInputium/wiki/The-fundamentals)** — Get to know the principles of XInputium API and learn how to use it.
