@@ -3,10 +3,19 @@ This page contains tutorials about how to implement common functionality related
 ## How to switch to another connected device, when the current device gets disconnected
 TODO
 
+## How to switch to any device that has any user input
+TODO
+
+## How to perform an action when a button is pressed
+TODO
+
+## How to perform an action when a button is released
+TODO
+
 ## How to perform an action after a button is held for a certain duration
 TODO
 
-## How to perform an action when a button is tapped and another when the button is held
+## How to perform an action when a button is tapped or another when the button is held
 TODO
 
 ## How to make a game character jump higher depending on how long a button is held
@@ -15,11 +24,35 @@ TODO
 ## How to make an action start repeating while a button is held
 TODO
 
+## How to perform an action when two buttons are pressed simultaneously.
+TODO
+
+## How to perform an action when any button is pressed
+TODO
+
+## How to perform an action when a joystick or trigger moves
+TODO
+
+## How to perform an action that depends on how fast a joystick or trigger moves
+TODO
+
 ## How to make a joystick or a trigger more sensitive
+TODO
+
+## How to set up a dead-zone for a joystick or a trigger
 TODO
 
 ## How to use a joystick as a digital directional pad
 TODO
 
 ## How to make the left and right triggers behave as buttons
+TODO
+
+## How to make a gamepad vibrate
+TODO
+
+## How to enable/disable vibration in my game/application
+TODO
+
+## How to disable input when my game/application loses focus
 TODO
