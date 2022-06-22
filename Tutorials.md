@@ -39,10 +39,10 @@ foreach (var device in deviceManager.ConnectedDevices)
 }
 
 // You could also access each device independently:
-//deviceManager.UserOne;
-//deviceManager.UserTwo;
-//deviceManager.UserThree;
-//deviceManager.UserFour;
+// ... = deviceManager.UserOne.IsConnected;
+// ... = deviceManager.UserTwo.IsConnected;
+// ... = deviceManager.UserThree.IsConnected;
+// ... = deviceManager.UserFour.IsConnected;
 ```
 
 ## How to switch to another connected device, when the current device gets disconnected
