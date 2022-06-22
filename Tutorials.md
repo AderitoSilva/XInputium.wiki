@@ -1,7 +1,49 @@
 This page contains tutorials about how to implement common functionality related to gamepads on your application, using XInputium. Because different game or application frameworks use different means for performing the same tasks, the tutorials in this page will assume a generic fictional application framework, instead of using specific existing frameworks, unless specified otherwise.
 
 ## How to determine if a device is connected
-TODO
+There are several ways to determine is a gamepad is currently connected to the system. When you're already using an `XGamepad` instance in your application, you can use its `IsConnected` property to determine if the underlying device is connected.
+```c#
+XGamepad gamepad = new();
+gamepad..Update();  // You would usually be calling this on every frame.
+Debug.WriteLine($"Is gamepad connected: {gamepad.IsConnected}");
+```
+
+Similarly, if you're using an `XInputDevice` instance, you can use its `IsConnected` property.
+```c#
+XInputDevice device = new(XInputUserIndex.One);
+device.Update();  // You would usually be calling this on every frame.
+Debug.WriteLine($"Is device connected: {device.IsConnected}");
+```
+
+The simplest way, when you're not using `XGamepad` or `XInputDevice` instances, is to use one of the `XInputDevice`'s static methods:
+```c#
+Debug.WriteLine($"Is device connected: {XInputDevice.IsDeviceConnected(XInputUserIndex.One)}");
+```
+
+You can also enumerate though the user indexes of the devices that are currently connected to the system, by using `XInputDevice.GetConnectedDeviceIndexes()` static method:
+```c#
+foreach (var userIndex in XInputDevice.GetConnectedDeviceIndexes())
+{
+    Debug.WriteLine($"Device {userIndex} is connected.");
+}
+```
+
+If you're using an `XInputDeviceManager` instance in your project, you can use it to get the connected devices, like so:
+```c#
+XInputDeviceManager deviceManager = new();
+deviceManager.Update();  // You would usually call this on every frame.
+
+foreach (var device in deviceManager.ConnectedDevices)
+{
+    Debug.WriteLine($"Device {device.UserIndex} is connected.");
+}
+
+// You could also access each device independently:
+//deviceManager.UserOne;
+//deviceManager.UserTwo;
+//deviceManager.UserThree;
+//deviceManager.UserFour;
+```
 
 ## How to switch to another connected device, when the current device gets disconnected
 TODO
