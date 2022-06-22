@@ -29,6 +29,8 @@ The full functional hypothetical application code that makes use of the code abo
 using XInputium;  // This is for the event arguments.
 using XInputium.XInput;  // This is for the `XGamepad` and `XInputButton` classes.
 
+namespace MyApplication;
+
 // This is a hypothetical application window class.
 public class MyApplicationWindow : Window
 {
