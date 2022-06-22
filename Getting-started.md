@@ -26,6 +26,7 @@ In the previous basic example, you would typically call `gamepad.Update()` metho
 The full functional hypothetical application code that makes use of the code above would look like the following:
 
 ```c#
+using System.Diagnostics;  // This is for `Debug` class.
 using XInputium;  // This is for the event arguments.
 using XInputium.XInput;  // This is for the `XGamepad` and `XInputButton` classes.
 
@@ -35,7 +36,7 @@ namespace MyApplication;
 public class MyApplicationWindow : Window
 {
 
-    private XGamepad gamepad;
+    private readonly XGamepad gamepad;
 
     // This is the application window constructor.
     public MyApplicationWindow()
