@@ -11,7 +11,7 @@ See [XInputium page at NuGet.org](https://www.nuget.org/packages/XInputium/) for
 Before going deeper into details about how to consume XInputium API, let's just have a first glance on how a simple application would use XInputium. The following example, creates an `XGamepad` class instance, which we would keep during our application's lifetime, subscribes to one of its events, and requests an update to the input loop at every application render frame:
 
 ```c#
-// First, lets create an `XGamepad` instance. This has all the features we need to use access a gamepad.
+// First, lets create an `XGamepad` instance. This has all the features we need to access a gamepad.
 XGamepad gamepad = new();  // This uses the first gamepad it finds connected on the system.
 
 // Subscribe to the `ButtonPressed` event, which will fire whenever a button is pressed.
