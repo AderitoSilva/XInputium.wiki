@@ -20,7 +20,7 @@ The simplest way, when you're not using `XGamepad` or `XInputDevice` instances, 
 Debug.WriteLine($"Is device connected: {XInputDevice.IsDeviceConnected(XInputUserIndex.One)}");
 ```
 
-You can also enumerate though the user indexes of the devices that are currently connected to the system, by using `XInputDevice.GetConnectedDeviceIndexes()` static method:
+You can also enumerate through the user indexes of the devices that are currently connected to the system, by using `XInputDevice.GetConnectedDeviceIndexes()` static method:
 ```c#
 foreach (var userIndex in XInputDevice.GetConnectedDeviceIndexes())
 {
