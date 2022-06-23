@@ -62,3 +62,6 @@ XInputium provides functions and members that can assist you with common input r
 Although XInputium, currently, only provides access to XInput devices by default, it is made to be easy to extend. It provides a platform and hardware independent base layer of functionality, and provides XInput as an additional layer, so you can easily extend the base layer. In fact, all XInput functionality within XInputium is just an extension of the base layer.
 
 Objects like `InputDevice` and `LogicalInputDevice` provide you the base layer for implementing your own real and logical input devices.
+
+# Learning the fundamentals
+To learn the fundamental API of XInputium and start creating applications that use XInput, you're encouraged to read [The fundamentals](https://github.com/AderitoSilva/XInputium/wiki/The-fundamentals) page. It will introduce you to some of the features above, applied in practice.
