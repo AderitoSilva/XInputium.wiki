@@ -242,3 +242,6 @@ if (!gamepad.IsConnected)
 ```
 
 The approach in this last example is much simpler and more lightweight than using an `XInputDeviceManager` instance. Nonetheless, using `XInputDeviceManager` can be a better option in situations where you need to determine the connected/disconnected state of several XInput devices at once. The demo application that ships with XInputium — XInputium Preview — uses `XInputDeviceManager` to make it simpler to bind its UI elements to the state of each XInput device, as this class implements property change notification functionality.
+
+# Tutorials
+Now, that you have learned about the fundamentals of XInputium, you have the necessary foundation to start bringing XInput into your game or applications. The [Tutorials](https://github.com/AderitoSilva/XInputium/wiki/Tutorials) page contains simple examples on how you could code the most common gamepad related tasks on your game or application, using XInputium.
